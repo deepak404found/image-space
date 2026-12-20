@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: image-space-db
+    environment:
+      POSTGRES_USER: image_space
+      POSTGRES_PASSWORD: image_space
+      POSTGRES_DB: image_space
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U image_space"]
+      interval: 3s
+      retries: 10
+volumes:
+  pgdata:

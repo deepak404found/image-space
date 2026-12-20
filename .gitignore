@@ -1,0 +1,41 @@
+# Dependencies & builds
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Runtime data
+uploads/
+*.log
+
+# Local-only material & internal docs
+local/
+docs/
+
+# AI tooling / agent context (never commit)
+.cursor/
+.cursorrules
+.claude/
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.remember/
+.windsurf/
+.windsurfrules
+.copilot/
+.github/copilot*
+.aider*
+graphify-out/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+uploads-test/
+.playwright-mcp/

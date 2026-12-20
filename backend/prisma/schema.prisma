@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ImageStatus {
+  PENDING
+  PROCESSING
+  ACCEPTED
+  REJECTED
+}
+
+model Image {
+  id               String      @id @default(uuid()) @db.Uuid
+  sessionId        String      @map("session_id") @db.VarChar(64)
+  originalName     String      @map("original_name") @db.VarChar(255)
+  mimeType         String      @map("mime_type") @db.VarChar(64)
+  sizeBytes        Int         @map("size_bytes")
+  width            Int?
+  height           Int?
+  storageKey       String      @map("storage_key") @db.VarChar(255)
+  previewKey       String?     @map("preview_key") @db.VarChar(255)
+  status           ImageStatus @default(PENDING)
+  rejectionReasons String[]    @default([]) @map("rejection_reasons")
+  phash            String?     @db.Char(16)
+  blurScore        Float?      @map("blur_score")
+  faceCount        Int?        @map("face_count")
+  faceRatio        Float?      @map("face_ratio")
+  createdAt        DateTime    @default(now()) @map("created_at")
+  updatedAt        DateTime    @updatedAt @map("updated_at")
+
+  @@index([sessionId, createdAt(sort: Desc)])
+  @@index([sessionId, status])
+  @@index([status])
+  @@map("images")
+}
